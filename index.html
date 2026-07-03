@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Un pequeño cielo para vos 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background: #dff3ff;
+  overflow-x: hidden;
+  color: #2b2b2b;
+}
+
+/* ===== INTRO ===== */
+.screen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(#dff3ff, #ffffff);
+}
+
+button {
+  padding: 12px 22px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  background: white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  margin-top: 15px;
+  transition: 0.3s;
+}
+button:hover { transform: scale(1.05); }
+
+/* ===== PÁGINAS ===== */
+.page {
+  display: none;
+  padding: 60px 20px;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.active {
+  display: block;
+}
+
+/* ===== CARTAS ===== */
+.card {
+  background: white;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 18px;
+  display: inline-block;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* ===== NUBES ===== */
+.cloud {
+  position: absolute;
+  font-size: 30px;
+  opacity: 0.5;
+  animation: float 20s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateX(-100px); }
+  to { transform: translateX(110vw); }
+}
+
+/* ===== CORAZONES ===== */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 18px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); opacity: 0; }
+}
+
+/* ===== LIBRO ===== */
+.book {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 500px;
+  margin: auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* ===== POLAROID ===== */
+.polaroid {
+  background: white;
+  padding: 10px;
+  display: inline-block;
+  margin: 10px;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transform: rotate(-2deg);
+}
+
+/* ===== BOTÓN NAVEGACIÓN ===== */
+.nav {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 10px;
+  border-radius: 30px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NUBES -->
+<div class="cloud" style="top:10%">☁️</div>
+<div class="cloud" style="top:30%; animation-duration:25s;">☁️</div>
+<div class="cloud" style="top:60%; animation-duration:18s;">☁️</div>
+
+<!-- INTRO -->
+<div id="intro" class="screen">
+  <h1>☁️ Un pequeño cielo para vos 🤍</h1>
+  <p>Antes de entrar… prometé quedarte hasta el final 🐶</p>
+  <button onclick="start()">Entrar 💙</button>
+</div>
+
+<!-- PÁGINA 1 -->
+<div id="p1" class="page active">
+  <h1>🎂 Feliz Cumpleaños</h1>
+  <p>Hoy el mundo es más bonito porque existís 🤍</p>
+  <button onclick="next(2)">Siguiente ➝</button>
+</div>
+
+<!-- PÁGINA 2 -->
+<div id="p2" class="page">
+  <h1>🐶 Un regalo especial</h1>
+  <div class="book">
+    <p>
+      No es un regalo caro…<br><br>
+      Pero sí está hecho con cada pedacito de mi corazón 🤍<br><br>
+      Gracias por existir en mi vida ☁️
+    </p>
+  </div>
+  <button onclick="next(3)">Siguiente ➝</button>
+</div>
+
+<!-- PÁGINA 3 -->
+<div id="p3" class="page">
+  <h1>📸 Nuestros recuerdos</h1>
+
+  <div class="polaroid">Foto 1 🤍</div>
+  <div class="polaroid">Foto 2 🤍</div>
+  <div class="polaroid">Foto 3 🤍</div>
+
+  <button onclick="next(4)">Siguiente ➝</button>
+</div>
+
+<!-- PÁGINA 4 -->
+<div id="p4" class="page">
+  <h1>💌 Carta para vos</h1>
+
+  <div class="book">
+    <p id="letter">
+      Te amo más de lo que las palabras pueden explicar 🤍
+    </p>
+  </div>
+
+  <button onclick="typeLetter()">Abrir carta ✨</button>
+  <button onclick="next(5)">Siguiente ➝</button>
+</div>
+
+<!-- PÁGINA 5 -->
+<div id="p5" class="page">
+  <h1>⭐ Cosas que amo de vos</h1>
+
+  <div class="card">Tu sonrisa ☁️</div>
+  <div class="card">Tu forma de cuidarme 🐶</div>
+  <div class="card">Cómo me haces sentir 🤍</div>
+  <div class="card">Todo vos ✨</div>
+
+  <button onclick="next(6)">Siguiente ➝</button>
+</div>
+
+<!-- PÁGINA 6 -->
+<div id="p6" class="page">
+  <h1>⏳ Nuestro tiempo juntos</h1>
+  <p id="counter"></p>
+
+  <button onclick="next(7)">Siguiente ➝</button>
+</div>
+
+<!-- PÁGINA FINAL -->
+<div id="p7" class="page">
+  <h1>🎁 Final</h1>
+  <div class="book">
+    <p>
+      Si pudiera elegir mil veces…<br><br>
+      te volvería a elegir a vos 🤍🐶<br><br>
+      Gracias por ser mi persona favorita en el mundo ☁️
+    </p>
+  </div>
+</div>
+
+<!-- BOTÓN NAV -->
+<div class="nav">
+  🩵 Hecho con amor
+</div>
+
+<script>
+
+let current = 1;
+
+/* ===== INICIO ===== */
+function start(){
+  document.getElementById("intro").style.display = "none";
+  startHearts();
+  startCounter();
+}
+
+/* ===== NAVEGACIÓN ===== */
+function next(n){
+  document.getElementById("p"+current).classList.remove("active");
+  current = n;
+  document.getElementById("p"+current).classList.add("active");
+}
+
+/* ===== CARTA ESCRIBIENDO ===== */
+function typeLetter(){
+  let text = "Te amo más de lo que las palabras pueden explicar 🤍 Gracias por existir en mi vida ☁️🐶";
+  let i = 0;
+  document.getElementById("letter").innerHTML = "";
+
+  let interval = setInterval(() => {
+    document.getElementById("letter").innerHTML += text[i];
+    i++;
+    if(i >= text.length) clearInterval(interval);
+  }, 40);
+}
+
+/* ===== CONTADOR ===== */
+function startCounter(){
+  const startDate = new Date("2024-01-01"); // CAMBIA ESTO
+  let counter = document.getElementById("counter");
+
+  setInterval(() => {
+    let now = new Date();
+    let diff = now - startDate;
+    let days = Math.floor(diff / (1000*60*60*24));
+
+    counter.innerHTML = `Llevamos juntos ❤️<br><h2>${days} días</h2>`;
+  }, 1000);
+}
+
+/* ===== CORAZONES ===== */
+function startHearts(){
+  setInterval(() => {
+    let h = document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML = "🤍";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.animationDuration = (Math.random()*3 + 3) + "s";
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(), 6000);
+  }, 200);
+}
+
+</script>
+
+</body>
+</html>
